@@ -296,7 +296,10 @@ a.ct-ln:hover b{color:var(--tq)}
 @media(max-width:1100px){.rt-g{grid-template-columns:1fr 1fr}.sg-g{grid-template-columns:1fr 1fr}}@media(max-width:640px){.rt-g,.sg-g{grid-template-columns:1fr}}
 
 .rt-cta{display:flex;justify-content:center;margin-top:26px}
-</style><script>var PSV="Viagens Executivas"</script></head><body>
+</style><script>var PSV="Viagens Executivas"</script><style id="mob">.mnav{display:none;position:fixed;top:0;left:0;right:0;bottom:0;z-index:2147483000;background:#020d11;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:96px 26px 40px}body.mopen .mnav{display:block}body.mopen{overflow:hidden}body.mopen header{background:#020d11;z-index:2147483001}body.mopen .wa{display:none!important}
+.mnav a{display:block;text-decoration:none;font:600 17px Montserrat,Arial;color:#e8f6f6;padding:13px 4px;border-bottom:1px solid rgba(63,224,224,.1)}.mnav a.on{color:var(--tq)}
+.mnav .mg{font:700 12px Montserrat,Arial;letter-spacing:2px;color:var(--tq);text-transform:uppercase;padding:24px 4px 6px}.mnav .mgs{font:700 10.5px Montserrat,Arial;letter-spacing:1.5px;color:#6f9599;padding:12px 4px 2px}.mnav a.ms{font:500 15.5px Montserrat,Arial;padding:11px 4px 11px 16px;color:#cfe6e8}
+.burger{min-width:44px;min-height:44px;line-height:1}</style></head><body>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5BK997QS"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -325,7 +328,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <button class="swap" type="button" onclick="trocar()" aria-label="Inverter origem e destino">⇄</button>
 <div class="qf"><label>Destino</label><div class="acw"><input class="ac-in" id="q_des" placeholder="Rua, número e cidade, ou CEP" autocomplete="off"></div></div>
 <div class="qf qd"><label>Data</label><input id="q_dt" type="date"></div>
-<div class="qf qh"><label>Horário</label><input id="q_hr" type="time"></div>
+<div class="qf qh"><label>Horário</label><input id="q_hr" type="text" class="hrm" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Ex.: 15:30"></div>
 <button class="qgo" onclick="calcular()">Calcular minha viagem →</button></div>
 <div class="qnote">Valores por trecho, somente ida. Ida e volta sob consulta.</div></div></section>
 <section class="cl-sg"><div class="fr-in"><div class="sh"><h2>Por que viajar com motorista</h2><p>O tempo da estrada passa a ser seu.</p></div><div class="sg-g"><div class="sg"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M2 20h20"/></svg></span><h3>Trabalhe no caminho</h3><p>Aproveite o trajeto para responder e-mails, fazer ligações ou revisar a reunião.</p></div><div class="sg"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Descanse a viagem toda</h3><p>Sem cansaço ao volante: você chega disposto e pronto para o compromisso.</p></div><div class="sg"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16V8h4a2.5 2.5 0 0 1 0 5H9"/></svg></span><h3>Sem estacionamento</h3><p>Nada de procurar vaga ou pagar estacionamento no destino.</p></div><div class="sg"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Mais segurança</h3><p>Motorista profissional e experiente, para uma viagem tranquila do início ao fim.</p></div></div></div></section>
@@ -474,4 +477,16 @@ html,body{overflow-x:clip;max-width:100%}
 .gbad{max-width:100%;flex-wrap:wrap}
 @media(max-width:560px){.al-g{grid-template-columns:1fr!important}}
 @media(max-width:600px){h1 span.l{white-space:normal}.hero h1{font-size:clamp(24px,7.4vw,30px)!important}}
-</style></body></html>
+</style><script>(function(){var b=document.querySelector('.burger'),n=document.querySelector('nav.menu');if(b&&n){var p=document.createElement('nav');p.className='mnav';p.setAttribute('aria-label','Menu');
+n.querySelectorAll('.mi').forEach(function(mi){var a=mi.querySelector('a'),dd=mi.querySelector('.dd');if(dd){var g=document.createElement('div');g.className='mg';g.textContent=a.textContent.replace('\u25BE','').trim();p.appendChild(g);
+for(var i=0;i<dd.children.length;i++){var c=dd.children[i],x;if(c.tagName==='A'){x=document.createElement('a');x.href=c.getAttribute('href');x.textContent=c.textContent;x.className='ms'}else{x=document.createElement('div');x.className='mgs';x.textContent=c.textContent}p.appendChild(x)}}
+else{var y=document.createElement('a');y.href=a.getAttribute('href');y.textContent=a.textContent;if(a.classList.contains('on'))y.className='on';p.appendChild(y)}});
+document.body.appendChild(p);b.setAttribute('aria-expanded','false');
+function set(o){document.body.classList.toggle('mopen',o);b.textContent=o?'\u2715':'\u2630';b.setAttribute('aria-expanded',o?'true':'false')}
+b.addEventListener('click',function(){set(!document.body.classList.contains('mopen'))});p.addEventListener('click',function(e){if(e.target.tagName==='A')set(false)});
+window.addEventListener('resize',function(){if(innerWidth>1180)set(false)})}
+document.querySelectorAll('input.hrm').forEach(function(i){
+i.addEventListener('input',function(){var d=i.value.replace(/\D/g,'').slice(0,4);i.value=d.length>2?d.slice(0,2)+':'+d.slice(2):d});
+i.addEventListener('blur',function(){var d=i.value.replace(/\D/g,''),h,m;if(!d){i.value='';return}
+if(d.length<=2){h=+d;m=0}else if(d.length===3){h=+d[0];m=+d.slice(1)}else{h=+d.slice(0,2);m=+d.slice(2,4)}
+i.value=(h<24&&m<60)?(h<10?'0':'')+h+':'+(m<10?'0':'')+m:''})})})();</script></body></html>
