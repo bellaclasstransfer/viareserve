@@ -12,6 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" href="/novo-layout/img/favicon.png">
 <meta property="og:title" content="Cotação Online | ViaReserve Transporte Executivo"><meta property="og:description" content="Informe o seu trajeto e veja na hora os valores das classes Luxo, Premium e Conforto."><meta property="og:url" content="https://viareserve.com.br/cotacao-online/"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta name="robots" content="noindex, nofollow">
+<script>window.VR_GKEY='AIzaSyAQ98xei-N7dvIy4o8cR9y-UX5N0_v9tuY';</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +139,7 @@ section.p{position:relative;z-index:1;padding:120px 4vw;min-height:70vh}
 .acl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:320px;overflow:auto;background:#04181e;border:1px solid rgba(63,224,224,.3);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:none;text-align:left}
 .acl.on{display:block}.acl .gh{font:700 10.5px Montserrat;letter-spacing:1.6px;color:#6f9599;padding:10px 14px 4px}
 .acl .op{display:flex;gap:10px;align-items:center;padding:10px 14px;font:14px Montserrat;color:#e2f2f2;cursor:pointer}.acl .op:hover,.acl .op.hi{background:rgba(63,224,224,.12);color:var(--tq)}
-.acl .op i{font-style:normal;width:20px;text-align:center}.acl .nf{padding:12px 14px;font:13px Montserrat;color:#8fb0b5}
+.acl .op i{font-style:normal;width:20px;text-align:center}.acl .op span{display:flex;flex-direction:column}.acl .op small{font-size:12px;color:#8fb0b5;margin-top:2px}.acl .pbg{text-align:right;padding:6px 14px 8px;font:11px Arial,sans-serif;color:#8fb0b5}.acl .nf{padding:12px 14px;font:13px Montserrat;color:#8fb0b5}
 @media(max-width:980px){.qbox{flex-direction:column;align-items:stretch}.qf.qd,.qf.qh{flex:1}.swap{align-self:center;transform:rotate(90deg);height:42px}.qgo{width:100%}}
 
 #areas{position:relative;z-index:1;padding:100px 4vw;background:rgba(2,13,17,.86)}
@@ -375,9 +376,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="tr-ab cot-s"><div class="fr-in cot-w">
 <form class="cf" id="whatsappForm" novalidate>
 <div class="tfg">
-<div class="f w"><label for="t_ori">Origem <em>*</em></label><div class="acw"><input class="ac-in" id="t_ori" autocomplete="off" placeholder="Rua e número, CEP ou aeroporto"></div></div>
-<div class="f w"><label for="t_des">Destino <em>*</em></label><div class="acw"><input class="ac-in" id="t_des" autocomplete="off" placeholder="Rua e número, CEP ou aeroporto"></div></div>
-<p class="tdica w">Informe o endereço completo (rua e número) ou o CEP. Para aeroportos e locais da lista de sugestões, basta escolher o nome.</p>
+<div class="f w"><label for="t_ori">Origem <em>*</em></label><div class="acw"><input class="ac-in" id="t_ori" autocomplete="off" placeholder="Rua, número e cidade, ou CEP"></div></div>
+<div class="f w"><label for="t_des">Destino <em>*</em></label><div class="acw"><input class="ac-in" id="t_des" autocomplete="off" placeholder="Rua, número e cidade, ou CEP"></div></div>
+<p class="tdica w">Comece a digitar e escolha o endereço completo na lista de sugestões. Aeroportos e locais conhecidos também aparecem na lista.</p>
 <div class="f"><label for="t_dt">Data <em>*</em></label><input id="t_dt" type="date"></div>
 <div class="f"><label for="t_hr">Horário <em>*</em></label><input id="t_hr" type="time"></div>
 <div class="f w"><label for="t_srv">Serviço <small>(opcional)</small></label><select id="t_srv"><option value="">Não selecionado</option><option>Transfer Aeroporto</option><option>Viagens Executivas</option><option>Transporte Corporativo</option><option>Transfer Indaiatuba</option><option>Motorista Feminina</option><option>Motorista à Disposição</option><option>Shows e Eventos</option><option>Casamentos</option><option>Festas de Debutantes</option><option>Transfer Porto de Santos</option><option>Tomorrowland 2027</option></select></div>
@@ -453,7 +454,7 @@ async function quote(x){
   return r.json();
 }
 function waText(c){
-  const L=['Olá! Fiz uma cotação no site da ViaReserve e gostaria de confirmar a disponibilidade:','Nome: '+lead.nome,'Telefone: '+lead.tel,...(trip.srv?['Serviço: '+trip.srv]:[]),'Origem: '+trip.o,'Destino: '+trip.d,'Data: '+dBR(trip.dt),'Horário: '+trip.hr];
+  const L=['Olá! Fiz uma cotação no site da ViaReserve e gostaria de confirmar a disponibilidade:','Nome: '+lead.nome,'Telefone: '+lead.tel,...(trip.srv?['Serviço: '+trip.srv]:[]),'Origem: '+(trip.oEnd||trip.o),'Destino: '+(trip.dEnd||trip.d),'Data: '+dBR(trip.dt),'Horário: '+trip.hr];
   if(c) L.push('Classe: '+c,'Valor: a partir de '+fmt(cur.prices[c])); else L.push('Valor: sob consulta');
   if(trip.pax)L.push('Passageiros: '+trip.pax);if(trip.mal)L.push('Malas: '+trip.mal);
   if(trip.cad)L.push('Cadeirinhas infantis: '+trip.cad);if(trip.rec)L.push('Receptivo: Sim');
@@ -472,8 +473,12 @@ function tripGo(){
   if(!ok){$('t_msg').textContent='Preencha origem, destino, data e horário.';return}
   if(nzz(v('t_ori'))===nzz(v('t_des'))){$('t_msg').textContent='A origem e o destino precisam ser diferentes.';return}
   const soCidade=x=>{const n=nzz(x).replace(/\s*[-,\/]\s*sp$/,'').replace(/\s*\(?sp\)?$/,'').trim();return (typeof CIDADES!=='undefined'?CIDADES:[]).some(c=>nzz(c)===n)};
-  if(soCidade(v('t_ori'))){$('t_ori').classList.add('er');$('t_msg').textContent='Informe o endereço completo de origem (rua e número) ou o CEP.';return}
-  if(soCidade(v('t_des'))){$('t_des').classList.add('er');$('t_msg').textContent='Informe o endereço completo de destino (rua e número) ou o CEP.';return}
+  const GK=window.VR_GKEY||'';
+  const daLista=id=>typeof LOCS!=='undefined'&&LOCS.some(l=>nzz(l.n)===nzz(v(id)));
+  if(GK&&!$('t_ori').dataset.pid&&!daLista('t_ori')){$('t_ori').classList.add('er');$('t_msg').textContent='Escolha o endereço de origem na lista de sugestões que aparece enquanto você digita.';$('t_ori').focus();return}
+  if(GK&&!$('t_des').dataset.pid&&!daLista('t_des')){$('t_des').classList.add('er');$('t_msg').textContent='Escolha o endereço de destino na lista de sugestões que aparece enquanto você digita.';$('t_des').focus();return}
+  if(soCidade(v('t_ori'))){$('t_ori').classList.add('er');$('t_msg').textContent=ERRO.endereco_o;return}
+  if(soCidade(v('t_des'))){$('t_des').classList.add('er');$('t_msg').textContent=ERRO.endereco_d;return}
   const pax=v('t_pax'),mal=v('t_mal'),cad=v('t_cad');
   const badN=(x,lo,hi)=>x!==''&&!(/^\d+$/.test(x)&&+x>=lo&&+x<=hi);
   $('t_pax').classList.toggle('er',badN(pax,1,15));$('t_mal').classList.toggle('er',badN(mal,0,15));$('t_cad').classList.toggle('er',badN(cad,0,3));
@@ -484,7 +489,7 @@ function tripGo(){
   if(!tOk){$('t_msg').textContent='Confira o seu celular com DDD.';$('l_tel').focus();return}
   $('t_msg').textContent='';
   lead={nome:n.split(' ')[0].replace(/^./,c=>c.toUpperCase()),tel:t};
-  trip={o:v('t_ori'),d:v('t_des'),dt:v('t_dt'),hr:v('t_hr'),pax,mal,cad:cad&&+cad>0?cad:'',rec:$('t_rec').checked,srv:$('t_srv').value};
+  trip={o:v('t_ori'),d:v('t_des'),dt:v('t_dt'),hr:v('t_hr'),pax,mal,cad:cad&&+cad>0?cad:'',rec:$('t_rec').checked,srv:$('t_srv').value,opid:$('t_ori').dataset.pid||'',ost:$('t_ori').dataset.st||'',dpid:$('t_des').dataset.pid||'',dst:$('t_des').dataset.st||''};
   run();
 }
 /* clique no botão funciona mesmo onde o envio de formulário é bloqueado; o envio real (submit) continua acontecendo para o Google Tag Manager */
@@ -501,13 +506,13 @@ const ERRO={mesmo_local:'A origem e o destino precisam ser diferentes.',
   rota:'Não conseguimos calcular essa rota. Confira os endereços e tente de novo.',
   rota_demo:'Na prévia, use um endereço com rua, número e cidade (por exemplo: Rua das Flores, 100, Indaiatuba), um CEP de Indaiatuba, Campinas, Sorocaba, Jundiaí, Santos ou São Paulo, ou um local da lista de sugestões, como os aeroportos.',
   dados:'Confira os dados preenchidos e tente de novo.',
-  endereco_o:'Informe o endereço completo de origem (rua e número) ou o CEP.',
-  endereco_d:'Informe o endereço completo de destino (rua e número) ou o CEP.',
+  endereco_o:'Informe o endereço completo de origem: rua, número e cidade, ou o CEP.',
+  endereco_d:'Informe o endereço completo de destino: rua, número e cidade, ou o CEP.',
   falha:'Não foi possível calcular agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.'};
 async function run(){
   const b=document.querySelector('#whatsappForm .go');b.disabled=true;b.textContent='Calculando…';
   let r=null;
-  try{ r=await quote({nome:lead.nome,tel:lead.tel,o:trip.o,d:trip.d,dt:trip.dt,hr:trip.hr,srv:trip.srv,pax:trip.pax,mal:trip.mal,cad:trip.cad,rec:trip.rec}) }catch(err){ r=null }
+  try{ r=await quote({nome:lead.nome,tel:lead.tel,o:trip.o,d:trip.d,dt:trip.dt,hr:trip.hr,srv:trip.srv,pax:trip.pax,mal:trip.mal,cad:trip.cad,rec:trip.rec,opid:trip.opid,ost:trip.ost,dpid:trip.dpid,dst:trip.dst}) }catch(err){ r=null }
   b.disabled=false;b.textContent='Consultar valores';
   if(!r||!r.ok){
     const e=r&&r.erro||'falha';
@@ -519,7 +524,9 @@ async function run(){
   cur={code:r.codigo,prices};
   $('r_sobt').textContent=(MOTIVO[r.motivo]||MOTIVO.rota)+' Envie a sua cotação e respondemos com a disponibilidade e o valor.';
   $('r_trip').innerHTML='';
-  const tl=document.createElement('div');tl.textContent=trip.o+' → '+trip.d;
+  const limpa=e=>String(e||'').replace(/, Brasil$/,'').replace(/, Brazil$/,'');
+  trip.oEnd=limpa(r.origem);trip.dEnd=limpa(r.destino);
+  const tl=document.createElement('div');tl.textContent=(trip.oEnd||trip.o)+' → '+(trip.dEnd||trip.d);
   const t2=document.createElement('div');t2.textContent=dBR(trip.dt)+' às '+trip.hr+(r.km?' · '+Number(r.km).toLocaleString('pt-BR')+' km':'');
   $('r_trip').append(tl,t2);
   $('r_cards').hidden=!prices; $('r_sob').hidden=!!prices;
@@ -534,6 +541,8 @@ $('nova').onclick=()=>{ $('res').hidden=true; scrollTo({top:0,behavior:'smooth'}
 const q=new URLSearchParams(location.search);
 if(q.get('origem'))$('t_ori').value=q.get('origem');
 if(q.get('destino'))$('t_des').value=q.get('destino');
+if(q.get('opid')){$('t_ori').dataset.pid=q.get('opid');$('t_ori').dataset.st=q.get('ost')||''}
+if(q.get('dpid')){$('t_des').dataset.pid=q.get('dpid');$('t_des').dataset.st=q.get('dst')||''}
 if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('data')||''))$('t_dt').value=q.get('data');
 if(/^\d{2}:\d{2}$/.test(q.get('horario')||''))$('t_hr').value=q.get('horario');
 if(q.get('auto')==='1'&&['t_ori','t_des','t_dt','t_hr'].every(k=>$(k).value.trim()))setTimeout(()=>{$('l_nome').scrollIntoView({behavior:'smooth',block:'center'});$('l_nome').focus({preventScroll:true})},300);
@@ -602,22 +611,37 @@ const ICO={'Aeroporto':'✈','Cidade':'🏙','Bairro de São Paulo':'📍','Dest
 const ALIAS={'Aeroporto de Viracopos (VCP)':'vcp viracopos aeroporto campinas','Aeroporto de Guarulhos (GRU)':'gru cumbica aeroporto guarulhos aeroporto sao paulo','Aeroporto de Congonhas (CGH)':'cgh congonhas aeroporto sao paulo','Porto de Santos – Terminal de Cruzeiros (Concais)':'porto santos cruzeiro navio concais terminal maritimo','Tomorrowland 2027 (Itu)':'tomorrowland tomorrow land festival parque maeda itu'};
 const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 LOCS_ALL.forEach(l=>l.k=nz(l.n+' '+(ALIAS[l.n]||'')));
-function attach(inp){const box=document.createElement('div');box.className='acl';inp.parentNode.appendChild(box);let hi=-1,items=[];
- function render(){const q=nz(inp.value.trim());if(!q){box.classList.remove('on');return}
-  const ws=q.split(/\s+/);let r=LOCS.filter(l=>ws.every(w=>l.k.includes(w)));
-  r.sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||a.n.localeCompare(b.n));r=r.slice(0,12);items=r;hi=-1;
-  if(!r.length){box.innerHTML='<div class="nf">Não encontrado na lista. Pode continuar digitando, a gente consulta para você.</div>';box.classList.add('on');return}
-  let h='',g='';['Aeroporto','Cidade','Bairro de São Paulo','Destino'].forEach(t=>{const sub=r.filter(x=>x.t===t);if(!sub.length)return;h+=`<div class="gh">${GRP[t]}</div>`+sub.map(x=>`<div class="op" data-n="${x.n.replace(/"/g,'&quot;')}"><i>${ICO[t]}</i>${x.n}</div>`).join('')});
-  box.innerHTML=h;box.classList.add('on');box.querySelectorAll('.op').forEach(o=>o.onmousedown=e=>{e.preventDefault();inp.value=o.dataset.n;inp.classList.remove('er');box.classList.remove('on')})}
- inp.addEventListener('input',render);inp.addEventListener('focus',render);inp.addEventListener('blur',()=>setTimeout(()=>box.classList.remove('on'),120));
- inp.addEventListener('keydown',e=>{const os=[...box.querySelectorAll('.op')];if(!os.length)return;if(e.key==='ArrowDown'){hi=Math.min(hi+1,os.length-1)}else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0)}else if(e.key==='Enter'&&hi>=0){e.preventDefault();inp.value=os[hi].dataset.n;box.classList.remove('on');return}else return;e.preventDefault();os.forEach((o,j)=>o.classList.toggle('hi',j===hi))})}
+const GKEY=window.VR_GKEY||'';
+const BIAS={rectangle:{low:{latitude:-25.4,longitude:-53.2},high:{latitude:-19.7,longitude:-44.1}}};
+function tok(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2)}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function attach(inp){const G=inp.id==='chk_in'?'':GKEY;const box=document.createElement('div');box.className='acl';inp.parentNode.appendChild(box);let hi=-1,timer=null,seq=0;
+ inp.dataset.pid=inp.dataset.pid||'';inp.dataset.st=inp.dataset.st||'';
+ function locais(q){const ws=q.split(/\s+/);let r=LOCS.filter(l=>ws.every(w=>l.k.includes(w)));
+  r.sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||a.n.localeCompare(b.n));return r.slice(0,G?4:12)}
+ function pinta(r,g){hi=-1;let h='';
+  ['Aeroporto','Cidade','Bairro de São Paulo','Destino'].forEach(t=>{const sub=r.filter(x=>x.t===t);if(!sub.length)return;h+=`<div class="gh">${GRP[t]}</div>`+sub.map(x=>`<div class="op" data-n="${esc(x.n)}"><i>${ICO[t]}</i>${esc(x.n)}</div>`).join('')});
+  if(g&&g.length){h+='<div class="gh">ENDEREÇOS</div>'+g.map(x=>`<div class="op" data-n="${esc(x.n)}" data-pid="${esc(x.pid)}"><i>📍</i><span><b>${esc(x.m)}</b><small>${esc(x.s)}</small></span></div>`).join('')+'<div class="pbg">powered by Google</div>'}
+  if(!h){h=G?'<div class="nf">Continue digitando: rua, número e cidade, ou o CEP.</div>':'<div class="nf">Não encontrado na lista. Pode continuar digitando, a gente consulta para você.</div>'}
+  box.innerHTML=h;box.classList.add('on');box.querySelectorAll('.op').forEach(o=>o.onmousedown=e=>{e.preventDefault();escolhe(o)})}
+ function escolhe(o){inp.value=o.dataset.n;inp.dataset.pid=o.dataset.pid||'';inp.dataset.st=o.dataset.pid?(inp._st||''):'';if(o.dataset.pid)inp._st=null;inp.classList.remove('er');box.classList.remove('on')}
+ async function google(q){if(!G||q.length<3)return[];if(!inp._st)inp._st=tok();const my=++seq;
+  try{const r=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':G},
+   body:JSON.stringify({input:q,sessionToken:inp._st,languageCode:'pt-BR',includedRegionCodes:['br'],locationBias:BIAS})});
+   const j=await r.json();if(my!==seq)return null;
+   return(j.suggestions||[]).filter(x=>x.placePrediction).slice(0,5).map(x=>{const p=x.placePrediction,sf=p.structuredFormat||{};
+    return{n:p.text.text,pid:p.placeId,m:(sf.mainText||{}).text||p.text.text,s:(sf.secondaryText||{}).text||''}})}catch(e){return[]}}
+ function render(){inp.dataset.pid='';inp.dataset.st='';const raw=inp.value.trim(),q=nz(raw);if(!q){box.classList.remove('on');return}
+  pinta(locais(q),[]);clearTimeout(timer);timer=setTimeout(async()=>{const g=await google(raw);if(g===null||nz(inp.value.trim())!==q)return;pinta(locais(q),g)},250)}
+ inp.addEventListener('input',render);inp.addEventListener('focus',()=>{if(!inp.dataset.pid&&inp.value.trim())render()});inp.addEventListener('blur',()=>setTimeout(()=>box.classList.remove('on'),150));
+ inp.addEventListener('keydown',e=>{const os=[...box.querySelectorAll('.op')];if(!os.length||!box.classList.contains('on'))return;if(e.key==='ArrowDown'){hi=Math.min(hi+1,os.length-1)}else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0)}else if(e.key==='Enter'&&hi>=0){e.preventDefault();escolhe(os[hi]);return}else return;e.preventDefault();os.forEach((o,j)=>o.classList.toggle('hi',j===hi))})}
 document.querySelectorAll('.ac-in').forEach(attach);
 if(document.getElementById('q_dt'))document.getElementById('q_dt').min=new Date().toISOString().slice(0,10);
-function trocar(){const a=document.getElementById('q_ori'),b=document.getElementById('q_des');[a.value,b.value]=[b.value,a.value]}
+function trocar(){const a=document.getElementById('q_ori'),b=document.getElementById('q_des');[a.value,b.value]=[b.value,a.value];[a.dataset.pid,b.dataset.pid]=[b.dataset.pid,a.dataset.pid];[a.dataset.st,b.dataset.st]=[b.dataset.st,a.dataset.st]}
 function calcular(){const o=document.getElementById('q_ori'),d=document.getElementById('q_des');let ok=true;[o,d].forEach(x=>{x.classList.toggle('er',!x.value.trim());if(!x.value.trim())ok=false});if(!ok)return;
  if(window.PSV)var _sv='&servico='+encodeURIComponent(PSV);const dt=document.getElementById('q_dt').value,hr=(document.getElementById('q_hr')||{}).value||'';
  let u='/novo-layout/cotacao-online/?origem='+encodeURIComponent(o.value)+'&destino='+encodeURIComponent(d.value)+'&data='+dt+'&horario='+encodeURIComponent(hr);
- if(window.PSV)u+=_sv;if(dt&&hr)u+='&auto=1';
+ if(window.PSV)u+=_sv;if(o.dataset.pid)u+='&opid='+encodeURIComponent(o.dataset.pid)+'&ost='+encodeURIComponent(o.dataset.st);if(d.dataset.pid)u+='&dpid='+encodeURIComponent(d.dataset.pid)+'&dst='+encodeURIComponent(d.dataset.st);if(dt&&hr)u+='&auto=1';
  location.href=u}
 
 (function(){const w=document.querySelector('.mapw'),tp=document.getElementById('tip');if(!w)return;

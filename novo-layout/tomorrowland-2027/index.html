@@ -12,6 +12,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel="icon" type="image/png" href="/novo-layout/img/favicon.png">
 <meta property="og:title" content="Transfer para o Tomorrowland Brasil 2027 | ViaReserve"><meta property="og:description" content="Vá e volte do Parque Maeda, em Itu, com conforto e segurança nos três dias de festival. Com sede em Indaiatuba, atendemos todo o estado de São Paulo."><meta property="og:url" content="https://viareserve.com.br/tomorrowland-2027/"><meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
 <meta name="robots" content="noindex, nofollow">
+<script>window.VR_GKEY='AIzaSyAQ98xei-N7dvIy4o8cR9y-UX5N0_v9tuY';</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -138,7 +139,7 @@ section.p{position:relative;z-index:1;padding:120px 4vw;min-height:70vh}
 .acl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;max-height:320px;overflow:auto;background:#04181e;border:1px solid rgba(63,224,224,.3);border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.55);display:none;text-align:left}
 .acl.on{display:block}.acl .gh{font:700 10.5px Montserrat;letter-spacing:1.6px;color:#6f9599;padding:10px 14px 4px}
 .acl .op{display:flex;gap:10px;align-items:center;padding:10px 14px;font:14px Montserrat;color:#e2f2f2;cursor:pointer}.acl .op:hover,.acl .op.hi{background:rgba(63,224,224,.12);color:var(--tq)}
-.acl .op i{font-style:normal;width:20px;text-align:center}.acl .nf{padding:12px 14px;font:13px Montserrat;color:#8fb0b5}
+.acl .op i{font-style:normal;width:20px;text-align:center}.acl .op span{display:flex;flex-direction:column}.acl .op small{font-size:12px;color:#8fb0b5;margin-top:2px}.acl .pbg{text-align:right;padding:6px 14px 8px;font:11px Arial,sans-serif;color:#8fb0b5}.acl .nf{padding:12px 14px;font:13px Montserrat;color:#8fb0b5}
 @media(max-width:980px){.qbox{flex-direction:column;align-items:stretch}.qf.qd,.qf.qh{flex:1}.swap{align-self:center;transform:rotate(90deg);height:42px}.qgo{width:100%}}
 
 #areas{position:relative;z-index:1;padding:100px 4vw;background:rgba(2,13,17,.86)}
@@ -329,9 +330,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="fem-hero"><div class="fh-img" style="background-image:url(/novo-layout/img/c22776a0bc83.webp)"></div><div class="fh-shade"></div><div class="fh-txt"><div class="crumb"><a href="/novo-layout/">Início</a> › <a href="/novo-layout/#servicos">Serviços</a> › Tomorrowland 2027</div><h1>Transfer para o Tomorrowland Brasil 2027</h1>
 <p>Vá e volte do Parque Maeda, em Itu, com conforto e segurança nos três dias de festival. Com sede em Indaiatuba, atendemos todo o estado de São Paulo.</p>
 <div class="cta"><a class="c1" href="/novo-layout/cotacao-online/?destino=Tomorrowland%202027%20%28Itu%29&servico=Tomorrowland%202027">FAZER MINHA COTAÇÃO</a><a class="c2" href="#cot">CONSULTAR VALORES →</a></div></div></section>
-<section class="tr-ab" id="cot"><div class="fr-in"><div class="sh"><h2>Consulte o seu transfer</h2><p>Escolha de onde você sai e garanta o seu lugar com antecedência.</p></div><div class="qbox"><div class="qf"><label>Origem</label><div class="acw"><input class="ac-in" id="q_ori" placeholder="Rua e número, CEP ou aeroporto" autocomplete="off"></div></div>
+<section class="tr-ab" id="cot"><div class="fr-in"><div class="sh"><h2>Consulte o seu transfer</h2><p>Escolha de onde você sai e garanta o seu lugar com antecedência.</p></div><div class="qbox"><div class="qf"><label>Origem</label><div class="acw"><input class="ac-in" id="q_ori" placeholder="Rua, número e cidade, ou CEP" autocomplete="off"></div></div>
 <button class="swap" type="button" onclick="trocar()" aria-label="Inverter origem e destino">⇄</button>
-<div class="qf"><label>Destino</label><div class="acw"><input class="ac-in" id="q_des" value="Tomorrowland 2027 (Itu)" placeholder="Rua e número, CEP ou aeroporto" autocomplete="off"></div></div>
+<div class="qf"><label>Destino</label><div class="acw"><input class="ac-in" id="q_des" value="Tomorrowland 2027 (Itu)" placeholder="Rua, número e cidade, ou CEP" autocomplete="off"></div></div>
 <div class="qf qd"><label>Data</label><input id="q_dt" type="date"></div>
 <div class="qf qh"><label>Horário</label><input id="q_hr" type="time"></div>
 <button class="qgo" onclick="calcular()">Calcular minha viagem →</button></div>
@@ -404,22 +405,37 @@ const ICO={'Aeroporto':'✈','Cidade':'🏙','Bairro de São Paulo':'📍','Dest
 const ALIAS={'Aeroporto de Viracopos (VCP)':'vcp viracopos aeroporto campinas','Aeroporto de Guarulhos (GRU)':'gru cumbica aeroporto guarulhos aeroporto sao paulo','Aeroporto de Congonhas (CGH)':'cgh congonhas aeroporto sao paulo','Porto de Santos – Terminal de Cruzeiros (Concais)':'porto santos cruzeiro navio concais terminal maritimo','Tomorrowland 2027 (Itu)':'tomorrowland tomorrow land festival parque maeda itu'};
 const nz=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 LOCS_ALL.forEach(l=>l.k=nz(l.n+' '+(ALIAS[l.n]||'')));
-function attach(inp){const box=document.createElement('div');box.className='acl';inp.parentNode.appendChild(box);let hi=-1,items=[];
- function render(){const q=nz(inp.value.trim());if(!q){box.classList.remove('on');return}
-  const ws=q.split(/\s+/);let r=LOCS.filter(l=>ws.every(w=>l.k.includes(w)));
-  r.sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||a.n.localeCompare(b.n));r=r.slice(0,12);items=r;hi=-1;
-  if(!r.length){box.innerHTML='<div class="nf">Não encontrado na lista. Pode continuar digitando, a gente consulta para você.</div>';box.classList.add('on');return}
-  let h='',g='';['Aeroporto','Cidade','Bairro de São Paulo','Destino'].forEach(t=>{const sub=r.filter(x=>x.t===t);if(!sub.length)return;h+=`<div class="gh">${GRP[t]}</div>`+sub.map(x=>`<div class="op" data-n="${x.n.replace(/"/g,'&quot;')}"><i>${ICO[t]}</i>${x.n}</div>`).join('')});
-  box.innerHTML=h;box.classList.add('on');box.querySelectorAll('.op').forEach(o=>o.onmousedown=e=>{e.preventDefault();inp.value=o.dataset.n;inp.classList.remove('er');box.classList.remove('on')})}
- inp.addEventListener('input',render);inp.addEventListener('focus',render);inp.addEventListener('blur',()=>setTimeout(()=>box.classList.remove('on'),120));
- inp.addEventListener('keydown',e=>{const os=[...box.querySelectorAll('.op')];if(!os.length)return;if(e.key==='ArrowDown'){hi=Math.min(hi+1,os.length-1)}else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0)}else if(e.key==='Enter'&&hi>=0){e.preventDefault();inp.value=os[hi].dataset.n;box.classList.remove('on');return}else return;e.preventDefault();os.forEach((o,j)=>o.classList.toggle('hi',j===hi))})}
+const GKEY=window.VR_GKEY||'';
+const BIAS={rectangle:{low:{latitude:-25.4,longitude:-53.2},high:{latitude:-19.7,longitude:-44.1}}};
+function tok(){try{return crypto.randomUUID()}catch(e){return 'x'+Date.now().toString(36)+Math.random().toString(36).slice(2)}}
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function attach(inp){const G=inp.id==='chk_in'?'':GKEY;const box=document.createElement('div');box.className='acl';inp.parentNode.appendChild(box);let hi=-1,timer=null,seq=0;
+ inp.dataset.pid=inp.dataset.pid||'';inp.dataset.st=inp.dataset.st||'';
+ function locais(q){const ws=q.split(/\s+/);let r=LOCS.filter(l=>ws.every(w=>l.k.includes(w)));
+  r.sort((a,b)=>(a.k.startsWith(q)?0:1)-(b.k.startsWith(q)?0:1)||a.n.localeCompare(b.n));return r.slice(0,G?4:12)}
+ function pinta(r,g){hi=-1;let h='';
+  ['Aeroporto','Cidade','Bairro de São Paulo','Destino'].forEach(t=>{const sub=r.filter(x=>x.t===t);if(!sub.length)return;h+=`<div class="gh">${GRP[t]}</div>`+sub.map(x=>`<div class="op" data-n="${esc(x.n)}"><i>${ICO[t]}</i>${esc(x.n)}</div>`).join('')});
+  if(g&&g.length){h+='<div class="gh">ENDEREÇOS</div>'+g.map(x=>`<div class="op" data-n="${esc(x.n)}" data-pid="${esc(x.pid)}"><i>📍</i><span><b>${esc(x.m)}</b><small>${esc(x.s)}</small></span></div>`).join('')+'<div class="pbg">powered by Google</div>'}
+  if(!h){h=G?'<div class="nf">Continue digitando: rua, número e cidade, ou o CEP.</div>':'<div class="nf">Não encontrado na lista. Pode continuar digitando, a gente consulta para você.</div>'}
+  box.innerHTML=h;box.classList.add('on');box.querySelectorAll('.op').forEach(o=>o.onmousedown=e=>{e.preventDefault();escolhe(o)})}
+ function escolhe(o){inp.value=o.dataset.n;inp.dataset.pid=o.dataset.pid||'';inp.dataset.st=o.dataset.pid?(inp._st||''):'';if(o.dataset.pid)inp._st=null;inp.classList.remove('er');box.classList.remove('on')}
+ async function google(q){if(!G||q.length<3)return[];if(!inp._st)inp._st=tok();const my=++seq;
+  try{const r=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':G},
+   body:JSON.stringify({input:q,sessionToken:inp._st,languageCode:'pt-BR',includedRegionCodes:['br'],locationBias:BIAS})});
+   const j=await r.json();if(my!==seq)return null;
+   return(j.suggestions||[]).filter(x=>x.placePrediction).slice(0,5).map(x=>{const p=x.placePrediction,sf=p.structuredFormat||{};
+    return{n:p.text.text,pid:p.placeId,m:(sf.mainText||{}).text||p.text.text,s:(sf.secondaryText||{}).text||''}})}catch(e){return[]}}
+ function render(){inp.dataset.pid='';inp.dataset.st='';const raw=inp.value.trim(),q=nz(raw);if(!q){box.classList.remove('on');return}
+  pinta(locais(q),[]);clearTimeout(timer);timer=setTimeout(async()=>{const g=await google(raw);if(g===null||nz(inp.value.trim())!==q)return;pinta(locais(q),g)},250)}
+ inp.addEventListener('input',render);inp.addEventListener('focus',()=>{if(!inp.dataset.pid&&inp.value.trim())render()});inp.addEventListener('blur',()=>setTimeout(()=>box.classList.remove('on'),150));
+ inp.addEventListener('keydown',e=>{const os=[...box.querySelectorAll('.op')];if(!os.length||!box.classList.contains('on'))return;if(e.key==='ArrowDown'){hi=Math.min(hi+1,os.length-1)}else if(e.key==='ArrowUp'){hi=Math.max(hi-1,0)}else if(e.key==='Enter'&&hi>=0){e.preventDefault();escolhe(os[hi]);return}else return;e.preventDefault();os.forEach((o,j)=>o.classList.toggle('hi',j===hi))})}
 document.querySelectorAll('.ac-in').forEach(attach);
 if(document.getElementById('q_dt'))document.getElementById('q_dt').min=new Date().toISOString().slice(0,10);
-function trocar(){const a=document.getElementById('q_ori'),b=document.getElementById('q_des');[a.value,b.value]=[b.value,a.value]}
+function trocar(){const a=document.getElementById('q_ori'),b=document.getElementById('q_des');[a.value,b.value]=[b.value,a.value];[a.dataset.pid,b.dataset.pid]=[b.dataset.pid,a.dataset.pid];[a.dataset.st,b.dataset.st]=[b.dataset.st,a.dataset.st]}
 function calcular(){const o=document.getElementById('q_ori'),d=document.getElementById('q_des');let ok=true;[o,d].forEach(x=>{x.classList.toggle('er',!x.value.trim());if(!x.value.trim())ok=false});if(!ok)return;
  if(window.PSV)var _sv='&servico='+encodeURIComponent(PSV);const dt=document.getElementById('q_dt').value,hr=(document.getElementById('q_hr')||{}).value||'';
  let u='/novo-layout/cotacao-online/?origem='+encodeURIComponent(o.value)+'&destino='+encodeURIComponent(d.value)+'&data='+dt+'&horario='+encodeURIComponent(hr);
- if(window.PSV)u+=_sv;if(dt&&hr)u+='&auto=1';
+ if(window.PSV)u+=_sv;if(o.dataset.pid)u+='&opid='+encodeURIComponent(o.dataset.pid)+'&ost='+encodeURIComponent(o.dataset.st);if(d.dataset.pid)u+='&dpid='+encodeURIComponent(d.dataset.pid)+'&dst='+encodeURIComponent(d.dataset.st);if(dt&&hr)u+='&auto=1';
  location.href=u}
 
 (function(){const w=document.querySelector('.mapw'),tp=document.getElementById('tip');if(!w)return;
