@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /novo-layout/
+Sitemap: https://viareserve.com.br/sitemap.xml
