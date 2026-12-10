@@ -455,7 +455,8 @@ function attach(inp){const G=inp.id==='chk_in'?'':GKEY;const box=document.create
   try{const r=await fetch('https://places.googleapis.com/v1/places:autocomplete',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':G},
    body:JSON.stringify({input:q,sessionToken:inp._st,languageCode:'pt-BR',includedRegionCodes:['br'],locationBias:BIAS})});
    const j=await r.json();if(my!==seq)return null;
-   return(j.suggestions||[]).filter(x=>x.placePrediction).slice(0,5).map(x=>{const p=x.placePrediction,sf=p.structuredFormat||{};
+   const VAGO_T=['locality','administrative_area_level_1','administrative_area_level_2','administrative_area_level_3','administrative_area_level_4','sublocality','sublocality_level_1','sublocality_level_2','neighborhood','country','route','colloquial_area','political'];
+   return(j.suggestions||[]).filter(x=>x.placePrediction&&!((x.placePrediction.types||[]).some(t=>VAGO_T.includes(t))&&!(x.placePrediction.types||[]).some(t=>['street_address','premise','subpremise','establishment','point_of_interest','airport'].includes(t)))).slice(0,5).map(x=>{const p=x.placePrediction,sf=p.structuredFormat||{};
     return{n:p.text.text,pid:p.placeId,m:(sf.mainText||{}).text||p.text.text,s:(sf.secondaryText||{}).text||''}})}catch(e){return[]}}
  function render(){inp.dataset.pid='';inp.dataset.st='';const raw=inp.value.trim(),q=nz(raw);if(!q){box.classList.remove('on');return}
   pinta(locais(q),[]);clearTimeout(timer);timer=setTimeout(async()=>{const g=await google(raw);if(g===null||nz(inp.value.trim())!==q)return;pinta(locais(q),g)},250)}
