@@ -446,4 +446,11 @@ w.querySelectorAll('.pt').forEach(g=>{g.addEventListener('mouseenter',e=>{const 
 .av-box p{font-size:19px!important}.rt{font-size:17px!important}
 .gal-h span,.gi span{font-size:15px!important}
 }
+
+/* ===== Celular: nada pode ficar mais largo que a tela ===== */
+html,body{overflow-x:clip;max-width:100%}
+.ct-g>*,.al-g>*,.svg>*,.cards>*{min-width:0}
+.ct-ln,.ct-wa{min-width:0}.ct-ln *,.ct-wa *{overflow-wrap:anywhere}
+.gbad{max-width:100%;flex-wrap:wrap}
+@media(max-width:560px){.al-g{grid-template-columns:1fr!important}}
 </style></body></html>
