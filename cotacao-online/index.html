@@ -296,7 +296,7 @@ a.ct-ln:hover b{color:var(--tq)}
 .go[disabled]{opacity:.6;cursor:wait}
 .msg{margin-top:12px;font:600 14px Montserrat;color:#ff8a8a;min-height:0}
 .demo{margin-top:12px;font:13px Montserrat;color:#7d9ca1;text-align:center}
-.res-s{padding-top:10px}
+.res-s{padding-top:10px}.espn{max-width:900px;margin:0 auto 22px;padding:14px 20px;border-radius:14px;border:1px solid rgba(255,200,90,.45);background:rgba(255,200,90,.08);color:#ffe2a6;font:500 15.5px/1.6 Montserrat;text-align:center}
 .rs-top{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:rgba(8,34,42,.85);border:1px solid rgba(63,224,224,.25);border-radius:18px;padding:18px 26px;margin-bottom:26px}
 .rs-l{display:block;font:600 12px Montserrat;letter-spacing:.15em;text-transform:uppercase;color:#8fb0b5}.rs-c{font:700 24px Montserrat;color:var(--tq);letter-spacing:1px}
 .rs-tr{flex:1;font:15px/1.6 Montserrat;color:#d3e6e8;min-width:240px}
@@ -403,7 +403,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </div></section>
 <section class="tr-ab res-s" id="res" hidden><div class="fr-in">
 <div class="rs-top"><div class="rs-tr" id="r_trip"></div><button class="nova" type="button" id="nova">Nova cotação</button></div>
-<div id="r_cards"><div class="cards" id="cards">
+<p class="espn" id="r_esp" hidden></p><div id="r_cards"><div class="cards" id="cards">
 <div class="cd" data-cls="Luxo"><div class="car-s"><img src="/img/1edd0af6958d.webp" alt="Toyota Corolla" data-n="Toyota Corolla" class=on><img src="/img/4b41e9c75970.webp" alt="BYD King" data-n="BYD King"><div class="dots"></div><button class="arr l" aria-label="Anterior">‹</button><button class="arr r" aria-label="Próximo">›</button><div class="nmv"></div></div>
 <div class="cb"><div class="cl">CLASSE</div><h3>Luxo</h3><div class="tg">Sofisticação em cada detalhe</div><div class="ds">Veículos de alto padrão, ideais para quem valoriza exclusividade e excelência.</div>
 <div class="md2"><b>Toyota Corolla · BYD King</b><span>ou similar, conforme disponibilidade.</span></div>
@@ -532,6 +532,7 @@ async function run(){
   const t2=document.createElement('div');t2.textContent=dBR(trip.dt)+' às '+trip.hr+(r.km?' · '+Number(r.km).toLocaleString('pt-BR')+' km':'');
   $('r_trip').append(tl,t2);
   $('r_cards').hidden=!prices; $('r_sob').hidden=!!prices;
+  const es=prices&&r.especial; $('r_esp').hidden=!es; if(es) $('r_esp').textContent='Nas festas de fim de ano, de '+String(es.de).slice(0,5)+' a '+String(es.ate).slice(0,5)+', os valores são diferenciados. É um reconhecimento à nossa equipe, que troca a ceia em família pela estrada para que você chegue a tempo de celebrar com a sua. Os valores abaixo já consideram esse período.';
   if(prices) document.querySelectorAll('#r_cards .pr').forEach(p=>{const c=p.dataset.cls;p.querySelector('.pv').textContent=fmt(prices[c]);p.querySelector('a.wab').href=waText(c)});
   else $('r_sob').querySelector('a.wab').href=waText('');
   $('res').hidden=false; $('res').scrollIntoView({behavior:'smooth'});
