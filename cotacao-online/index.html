@@ -303,7 +303,10 @@ a.ct-ln:hover b{color:var(--tq)}
 .nova{background:transparent;border:1.5px solid var(--tq);color:#fff;border-radius:30px;padding:11px 20px;font:700 12.5px Montserrat;letter-spacing:1px;cursor:pointer}
 .cb .md2{margin-bottom:20px}
 .pr{margin-top:auto;padding-top:18px;border-top:1px solid rgba(63,224,224,.15);display:flex;flex-direction:column}
-.pa{font:600 13px Montserrat;color:#8fb0b5}.pv{font:700 clamp(30px,2.6vw,40px) Montserrat;color:#fff;margin-top:2px}.pn{font:13px/1.5 Montserrat;color:#8fb0b5;margin-top:6px}
+.pa{font:600 13px Montserrat;color:#8fb0b5}.pc{font:500 17px Montserrat;color:#8fb0b5;margin-top:4px;text-decoration:line-through;text-decoration-color:#ff8a8a}.pc[hidden]{display:none}
+.tipo{display:inline-flex;justify-self:start;gap:4px;padding:4px;border-radius:30px;border:1px solid rgba(63,224,224,.3);background:rgba(2,13,17,.6)}
+.tp{border:0;background:none;color:#cfe6e8;font:600 15px Montserrat;padding:10px 22px;border-radius:24px;cursor:pointer}.tp.on{background:var(--tq);color:#02161a}
+.f.volta[hidden]{display:none}.pv{font:700 clamp(30px,2.6vw,40px) Montserrat;color:#fff;margin-top:2px}.pn{font:13px/1.5 Montserrat;color:#8fb0b5;margin-top:6px}
 .pr .send,.sobc .send{margin-top:18px;text-decoration:none}.send svg{width:20px;height:20px;fill:#04210f}
 .cd.hl{border-color:var(--tq)!important;box-shadow:0 0 34px rgba(63,224,224,.25)}
 .sobc{max-width:640px;margin:0 auto;text-align:center;background:rgba(8,34,42,.85);border:1px solid rgba(63,224,224,.25);border-radius:20px;padding:34px}.sobc h3{font:600 28px Cinzel,Georgia;color:var(--tq)}.sobc p{font:16px/1.7 Montserrat;color:#c3d7da;margin-top:12px}
@@ -378,11 +381,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="tr-ab cot-s"><div class="fr-in cot-w">
 <form class="cf" id="whatsappForm" novalidate>
 <div class="tfg">
+<div class="tipo w" role="radiogroup" aria-label="Tipo de viagem"><button type="button" class="tp on" data-v="ida" role="radio" aria-checked="true">Só ida</button><button type="button" class="tp" data-v="iv" role="radio" aria-checked="false">Ida e volta</button></div>
 <div class="f w"><label for="t_ori">Origem <em>*</em></label><div class="acw"><input class="ac-in" id="t_ori" autocomplete="off" placeholder="Rua, número e cidade, ou CEP"></div></div>
 <div class="f w"><label for="t_des">Destino <em>*</em></label><div class="acw"><input class="ac-in" id="t_des" autocomplete="off" placeholder="Rua, número e cidade, ou CEP"></div></div>
 <p class="tdica w">Comece a digitar e escolha o endereço completo na lista de sugestões. Aeroportos e locais conhecidos também aparecem na lista.</p>
 <div class="f"><label for="t_dt">Data <em>*</em></label><input id="t_dt" type="date"></div>
 <div class="f"><label for="t_hr">Horário <em>*</em></label><input id="t_hr" type="text" class="hrm" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Ex.: 15:30"></div>
+<div class="f volta" hidden><label for="t_dt2">Data da volta <em>*</em></label><input id="t_dt2" type="date"></div>
+<div class="f volta" hidden><label for="t_hr2">Horário da volta <em>*</em></label><input id="t_hr2" type="text" class="hrm" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="Ex.: 15:30"></div>
 <div class="f w"><label for="t_srv">Serviço <small>(opcional)</small></label><select id="t_srv"><option value="">Não selecionado</option><option>Transfer Aeroporto</option><option>Viagens Executivas</option><option>Transporte Corporativo</option><option>Transfer Indaiatuba</option><option>Transfer Interior de SP</option><option>Motorista Feminina</option><option>Motorista à Disposição</option><option>Shows e Eventos</option><option>Casamentos</option><option>Festas de Debutantes</option><option>Transfer Porto de Santos</option><option>Tomorrowland 2027</option></select></div>
 <div class="f w"><div class="tf3">
 <div class="f"><label for="t_pax">Passageiros <small>(opcional)</small></label><input id="t_pax" type="number" inputmode="numeric" min="1" max="15"></div>
@@ -407,18 +413,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="cd" data-cls="Luxo"><div class="car-s"><img src="/img/1edd0af6958d.webp" alt="Toyota Corolla" data-n="Toyota Corolla" class=on><img src="/img/4b41e9c75970.webp" alt="BYD King" data-n="BYD King"><div class="dots"></div><button class="arr l" aria-label="Anterior">‹</button><button class="arr r" aria-label="Próximo">›</button><div class="nmv"></div></div>
 <div class="cb"><div class="cl">CLASSE</div><h3>Luxo</h3><div class="tg">Sofisticação em cada detalhe</div><div class="ds">Veículos de alto padrão, ideais para quem valoriza exclusividade e excelência.</div>
 <div class="md2"><b>Toyota Corolla · BYD King</b><span>ou similar, conforme disponibilidade.</span></div>
-<div class="pr" data-cls="Luxo"><span class="pa">a partir de</span><b class="pv">—</b><span class="pn">Valores por trecho, somente ida. Ida e volta sob consulta.</span><a class="send wab" data-cls="Luxo" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
+<div class="pr" data-cls="Luxo"><span class="pa">a partir de</span><s class="pc" hidden></s><b class="pv">—</b><span class="pn">Valor por trecho, somente ida.</span><a class="send wab" data-cls="Luxo" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
 <div class="cd" data-cls="Premium"><div class="car-s"><img src="/img/ab54c87b5fe7.webp" alt="VW T-Cross" data-n="VW T-Cross" class=on><img src="/img/36f89caea387.webp" alt="BYD Dolphin" data-n="BYD Dolphin"><img src="/img/154a67fba2cc.webp" alt="Hyundai Creta" data-n="Hyundai Creta"><div class="dots"></div><button class="arr l" aria-label="Anterior">‹</button><button class="arr r" aria-label="Próximo">›</button><div class="nmv"></div></div>
 <div class="cb"><div class="cl">CLASSE</div><h3>Premium</h3><div class="tg">Elegância no dia a dia</div><div class="ds">Veículos modernos e bem equipados, ideais para quem busca conforto e sofisticação.</div>
 <div class="md2"><b>VW T-Cross · BYD Dolphin · Hyundai Creta</b><span>ou similar, conforme disponibilidade.</span></div>
-<div class="pr" data-cls="Premium"><span class="pa">a partir de</span><b class="pv">—</b><span class="pn">Valores por trecho, somente ida. Ida e volta sob consulta.</span><a class="send wab" data-cls="Premium" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
+<div class="pr" data-cls="Premium"><span class="pa">a partir de</span><s class="pc" hidden></s><b class="pv">—</b><span class="pn">Valor por trecho, somente ida.</span><a class="send wab" data-cls="Premium" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
 <div class="cd" data-cls="Conforto"><div class="car-s"><img src="/img/8ffe8a313f34.webp" alt="Fiat Cronos" data-n="Fiat Cronos" class=on><img src="/img/88afc14c6a44.webp" alt="Chevrolet Onix Plus" data-n="Chevrolet Onix Plus"><img src="/img/ec8ee3a2a2a7.webp" alt="VW Virtus" data-n="VW Virtus"><img src="/img/188653270ce0.webp" alt="Hyundai HB20S" data-n="Hyundai HB20S"><div class="dots"></div><button class="arr l" aria-label="Anterior">‹</button><button class="arr r" aria-label="Próximo">›</button><div class="nmv"></div></div>
 <div class="cb"><div class="cl">CLASSE</div><h3>Conforto</h3><div class="tg">Qualidade com ótimo custo-benefício</div><div class="ds">Veículos modernos e práticos, ideais para quem busca qualidade e economia.</div>
 <div class="md2"><b>Fiat Cronos · Chevrolet Onix Plus · VW Virtus · Hyundai HB20S</b><span>ou similar, conforme disponibilidade.</span></div>
-<div class="pr" data-cls="Conforto"><span class="pa">a partir de</span><b class="pv">—</b><span class="pn">Valores por trecho, somente ida. Ida e volta sob consulta.</span><a class="send wab" data-cls="Conforto" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
+<div class="pr" data-cls="Conforto"><span class="pa">a partir de</span><s class="pc" hidden></s><b class="pv">—</b><span class="pn">Valor por trecho, somente ida.</span><a class="send wab" data-cls="Conforto" href="https://wa.me/5519993817238" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>Enviar orçamento</a></div></div></div>
 </div></div>
 <div class="sobc" id="r_sob" hidden><h3>Valor sob consulta</h3><p id="r_sobt">Para este trajeto, o valor é calculado pela nossa equipe. Envie a sua cotação e respondemos com a disponibilidade e o valor.</p><a class="send wab" data-cls="" href="https://wa.me/5519993817238" target="_blank" rel="noopener">Enviar cotação</a></div>
-<div class="rs-note"><p><b>Reserva:</b> para garantir a sua reserva, é cobrado 30% do valor da viagem, confirmado pela nossa equipe no WhatsApp.</p><p>Valores por trecho, somente ida. Ida e volta sob consulta. Pedágios inclusos.</p></div>
+<div class="rs-note"><p><b>Reserva:</b> para garantir a sua reserva, é cobrado 50% do valor da viagem, confirmado pela nossa equipe no WhatsApp.</p><p>Pedágios inclusos.</p></div>
 </div></section>
 <script>const CIDADES=["Alphaville (Barueri)", "Americana", "Amparo", "Aparecida (Aparecida do Norte)", "Araraquara", "Araras", "Araçoiaba da Serra", "Artur Nogueira", "Atibaia", "Barra Bonita", "Barretos", "Bauru", "Boituva", "Botucatu", "Bragança Paulista", "Cabreúva", "Campinas", "Campo Limpo Paulista", "Campos do Jordão", "Capivari", "Caraguatatuba", "Caçapava", "Cesário Lange", "Cosmópolis", "Dourado", "Elias Fausto", "Engenheiro Coelho", "Guarujá", "Guarulhos (cidade)", "Holambra", "Hortolândia", "Ibiúna", "Indaiatuba", "Iperó", "Iracemápolis", "Itatiba", "Itu", "Itupeva", "Jacareí", "Jaguariúna", "Jaú", "Jundiaí", "Limeira", "Louveira", "Mairinque", "Mogi Guaçu", "Mogi Mirim", "Mogi das Cruzes", "Monte Mor", "Monte Sião (MG)", "Morungaba", "Nova Odessa", "Olímpia", "Pardinho", "Paulínia", "Pedreira", "Pindamonhangaba", "Piracicaba", "Porto Feliz", "Poços de Caldas (MG)", "Praia Grande", "Rafard", "Ribeirão Preto", "Rio Claro", "Rio das Pedras", "Salto", "Santa Bárbara d'Oeste", "Santos", "Serra Negra", "Sorocaba", "Sumaré", "São Carlos", "São José do Rio Preto", "São José dos Campos", "São Paulo", "São Paulo (Capital)", "São Pedro", "São Roque", "São Sebastião", "Tatuí", "Taubaté", "Tietê", "Ubatuba", "Valinhos", "Vinhedo", "Votorantim", "Várzea Paulista", "Águas de Santa Bárbara"];</script><script></script><script>{
 /* ===== CONFIGURAÇÃO (preencher na publicação) ===== */
@@ -456,8 +462,8 @@ async function quote(x){
   return r.json();
 }
 function waText(c){
-  const L=['Olá! Fiz uma cotação no site da ViaReserve e gostaria de confirmar a disponibilidade:','Nome: '+lead.nome,'Telefone: '+lead.tel,...(trip.srv?['Serviço: '+trip.srv]:[]),'Origem: '+(trip.oEnd||trip.o),'Destino: '+(trip.dEnd||trip.d),'Data: '+dBR(trip.dt),'Horário: '+trip.hr];
-  if(c) L.push('Classe: '+c,'Valor: a partir de '+fmt(cur.prices[c])); else L.push('Valor: sob consulta');
+  const L=['Olá! Fiz uma cotação no site da ViaReserve e gostaria de confirmar a disponibilidade:','Nome: '+lead.nome,'Telefone: '+lead.tel,...(trip.srv?['Serviço: '+trip.srv]:[]),'Origem: '+(trip.oEnd||trip.o),'Destino: '+(trip.dEnd||trip.d),...(trip.iv?['Tipo: Ida e volta','Ida: '+dBR(trip.dt)+' às '+trip.hr,'Volta: '+dBR(trip.dt2)+' às '+trip.hr2]:['Data: '+dBR(trip.dt),'Horário: '+trip.hr])];
+  if(c) L.push('Classe: '+c,(trip.iv?'Valor ida e volta: a partir de ':'Valor: a partir de ')+fmt(cur.prices[c])); else L.push('Valor: sob consulta');
   if(trip.pax)L.push('Passageiros: '+trip.pax);if(trip.mal)L.push('Malas: '+trip.mal);
   if(trip.cad)L.push('Cadeirinhas infantis: '+trip.cad);if(trip.rec)L.push('Receptivo: Sim');
   L.push('','Ref.: '+cur.code);
@@ -465,14 +471,22 @@ function waText(c){
 }
 $('l_tel').addEventListener('input',maskTel);
 $('t_dt').min=new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$('t_dt2').min=$('t_dt').min;
 if(!CONFIG.apiUrl) $('demo').hidden=false;
 
+/* ===== SÓ IDA / IDA E VOLTA ===== */
+let modo='ida';
+function setModo(m){modo=m==='iv'?'iv':'ida';document.querySelectorAll('.tp').forEach(b=>{const on=b.dataset.v===modo;b.classList.toggle('on',on);b.setAttribute('aria-checked',on?'true':'false')});document.querySelectorAll('.f.volta').forEach(f=>f.hidden=modo!=='iv')}
+document.querySelectorAll('.tp').forEach(b=>b.addEventListener('click',()=>setModo(b.dataset.v)));
 function tripGo(){
   const v=id=>$(id).value.trim(); let ok=true;
-  ['t_ori','t_des','t_dt','t_hr'].forEach(i=>{const bad=!v(i);$(i).classList.toggle('er',bad);if(bad)ok=false});
+  const req=['t_ori','t_des','t_dt','t_hr'].concat(modo==='iv'?['t_dt2','t_hr2']:[]);
+  ['t_dt2','t_hr2'].forEach(i=>$(i).classList.remove('er'));
+  req.forEach(i=>{const bad=!v(i);$(i).classList.toggle('er',bad);if(bad)ok=false});
   const n=v('l_nome'),t=v('l_tel'),nOk=nomeOk(n),tOk=telOk(t);
   $('l_nome').classList.toggle('er',!nOk);$('l_tel').classList.toggle('er',!tOk);
-  if(!ok){$('t_msg').textContent='Preencha origem, destino, data e horário.';return}
+  if(!ok){$('t_msg').textContent=modo==='iv'?'Preencha origem, destino, data e horário da ida e da volta.':'Preencha origem, destino, data e horário.';return}
+  if(modo==='iv'&&(v('t_dt2')+v('t_hr2'))<=(v('t_dt')+v('t_hr'))){$('t_dt2').classList.add('er');$('t_hr2').classList.add('er');$('t_msg').textContent='A volta precisa ser depois da ida.';return}
   if(nzz(v('t_ori'))===nzz(v('t_des'))){$('t_msg').textContent='A origem e o destino precisam ser diferentes.';return}
   const soCidade=x=>{const n=nzz(x).replace(/\s*[-,\/]\s*sp$/,'').replace(/\s*\(?sp\)?$/,'').trim();return (typeof CIDADES!=='undefined'?CIDADES:[]).some(c=>nzz(c)===n)};
   const GK=window.VR_GKEY||'';
@@ -491,7 +505,7 @@ function tripGo(){
   if(!tOk){$('t_msg').textContent='Confira o seu celular com DDD.';$('l_tel').focus();return}
   $('t_msg').textContent='';
   lead={nome:n.split(' ')[0].replace(/^./,c=>c.toUpperCase()),tel:t};
-  trip={o:v('t_ori'),d:v('t_des'),dt:v('t_dt'),hr:v('t_hr'),pax,mal,cad:cad&&+cad>0?cad:'',rec:$('t_rec').checked,srv:$('t_srv').value,opid:$('t_ori').dataset.pid||'',ost:$('t_ori').dataset.st||'',dpid:$('t_des').dataset.pid||'',dst:$('t_des').dataset.st||''};
+  trip={o:v('t_ori'),d:v('t_des'),dt:v('t_dt'),hr:v('t_hr'),pax,mal,cad:cad&&+cad>0?cad:'',rec:$('t_rec').checked,srv:$('t_srv').value,opid:$('t_ori').dataset.pid||'',ost:$('t_ori').dataset.st||'',dpid:$('t_des').dataset.pid||'',dst:$('t_des').dataset.st||'',iv:modo==='iv',dt2:modo==='iv'?v('t_dt2'):'',hr2:modo==='iv'?v('t_hr2'):''};
   run();
 }
 /* clique no botão funciona mesmo onde o envio de formulário é bloqueado; o envio real (submit) continua acontecendo para o Google Tag Manager */
@@ -508,13 +522,14 @@ const ERRO={mesmo_local:'A origem e o destino precisam ser diferentes.',
   rota:'Não conseguimos calcular essa rota. Confira os endereços e tente de novo.',
   rota_demo:'Na prévia, use um endereço com rua, número e cidade (por exemplo: Rua das Flores, 100, Indaiatuba), um CEP de Indaiatuba, Campinas, Sorocaba, Jundiaí, Santos ou São Paulo, ou um local da lista de sugestões, como os aeroportos.',
   dados:'Confira os dados preenchidos e tente de novo.',
+  volta:'Confira a data e o horário da volta: a volta precisa ser depois da ida.',
   endereco_o:'Informe o endereço completo de origem: rua, número e cidade, ou o CEP.',
   endereco_d:'Informe o endereço completo de destino: rua, número e cidade, ou o CEP.',
   falha:'Não foi possível calcular agora. Tente de novo em instantes ou fale com a gente pelo WhatsApp.'};
 async function run(){
   const b=document.querySelector('#whatsappForm .go');b.disabled=true;b.textContent='Calculando…';
   let r=null;
-  try{ r=await quote({nome:lead.nome,tel:lead.tel,o:trip.o,d:trip.d,dt:trip.dt,hr:trip.hr,srv:trip.srv,pax:trip.pax,mal:trip.mal,cad:trip.cad,rec:trip.rec,opid:trip.opid,ost:trip.ost,dpid:trip.dpid,dst:trip.dst}) }catch(err){ r=null }
+  try{ r=await quote({nome:lead.nome,tel:lead.tel,o:trip.o,d:trip.d,dt:trip.dt,hr:trip.hr,srv:trip.srv,pax:trip.pax,mal:trip.mal,cad:trip.cad,rec:trip.rec,opid:trip.opid,ost:trip.ost,dpid:trip.dpid,dst:trip.dst,...(trip.iv?{volta:{dt:trip.dt2,hr:trip.hr2}}:{})}) }catch(err){ r=null }
   b.disabled=false;b.textContent='Consultar valores';
   if(!r||!r.ok){
     const e=r&&r.erro||'falha';
@@ -529,11 +544,12 @@ async function run(){
   const limpa=e=>String(e||'').replace(/, Brasil$/,'').replace(/, Brazil$/,'');
   trip.oEnd=limpa(r.origem);trip.dEnd=limpa(r.destino);
   const tl=document.createElement('div');tl.textContent=(trip.oEnd||trip.o)+' → '+(trip.dEnd||trip.d);
-  const t2=document.createElement('div');t2.textContent=dBR(trip.dt)+' às '+trip.hr+(r.km?' · '+Number(r.km).toLocaleString('pt-BR')+' km':'');
+  const t2=document.createElement('div');t2.textContent=(trip.iv?'Ida '+dBR(trip.dt)+' às '+trip.hr+' · Volta '+dBR(trip.dt2)+' às '+trip.hr2:dBR(trip.dt)+' às '+trip.hr)+(r.km?' · '+Number(r.km).toLocaleString('pt-BR')+' km'+(trip.iv?' por trecho':''):'');
   $('r_trip').append(tl,t2);
   $('r_cards').hidden=!prices; $('r_sob').hidden=!!prices;
   const es=prices&&r.especial; $('r_esp').hidden=!es; if(es) $('r_esp').textContent='Nas festas de fim de ano, de '+String(es.de).slice(0,5)+' a '+String(es.ate).slice(0,5)+', os valores são diferenciados. É um reconhecimento à nossa equipe, que troca a ceia em família pela estrada para que você chegue a tempo de celebrar com a sua. Os valores abaixo já consideram esse período.';
-  if(prices) document.querySelectorAll('#r_cards .pr').forEach(p=>{const c=p.dataset.cls;p.querySelector('.pv').textContent=fmt(prices[c]);p.querySelector('a.wab').href=waText(c)});
+  cur.cheio=trip.iv&&r.cheio?r.cheio:null;
+  if(prices) document.querySelectorAll('#r_cards .pr').forEach(p=>{const c=p.dataset.cls,pc=p.querySelector('.pc'),ch=cur.cheio&&cur.cheio[c]>prices[c];pc.hidden=!ch;pc.textContent=ch?fmt(cur.cheio[c]):'';p.querySelector('.pv').textContent=fmt(prices[c]);p.querySelector('.pn').textContent=trip.iv?'Ida e volta.':'Valor por trecho, somente ida.';p.querySelector('a.wab').href=waText(c)});
   else $('r_sob').querySelector('a.wab').href=waText('');
   $('res').hidden=false; $('res').scrollIntoView({behavior:'smooth'});
 }
@@ -550,9 +566,10 @@ if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('data')||''))$('t_dt').value=q.get('data');
 if(/^\d{2}:\d{2}$/.test(q.get('horario')||''))$('t_hr').value=q.get('horario');
 [['passageiros','t_pax',1,15],['malas','t_mal',0,15],['cadeirinhas','t_cad',0,3]].forEach(([k,id,lo,hi])=>{const x=q.get(k)||'';if(/^\d+$/.test(x)&&+x>=lo&&+x<=hi)$(id).value=x});
 if(q.get('receptivo')==='1')$('t_rec').checked=true;
+if(q.get('tipo')==='idavolta'){setModo('iv');if(/^\d{4}-\d{2}-\d{2}$/.test(q.get('data_volta')||''))$('t_dt2').value=q.get('data_volta');if(/^\d{2}:\d{2}$/.test(q.get('horario_volta')||''))$('t_hr2').value=q.get('horario_volta')}
 let ld=null;try{ld=JSON.parse(sessionStorage.getItem('vr_lead')||'null')}catch(e){}
 if(ld){if(!$('l_nome').value&&ld.nome)$('l_nome').value=String(ld.nome).slice(0,30);if(!$('l_tel').value&&ld.tel)$('l_tel').value=String(ld.tel).slice(0,15)}
-if(q.get('auto')==='1'&&['t_ori','t_des','t_dt','t_hr'].every(k=>$(k).value.trim())){
+if(q.get('auto')==='1'&&['t_ori','t_des','t_dt','t_hr'].concat(modo==='iv'?['t_dt2','t_hr2']:[]).every(k=>$(k).value.trim())){
   if(nomeOk($('l_nome').value)&&telOk($('l_tel').value))setTimeout(()=>{const f=$('whatsappForm');if(f.requestSubmit){last=0;f.requestSubmit()}else tripGo()},400);
   else setTimeout(()=>{const k=nomeOk($('l_nome').value)?'l_tel':'l_nome';$(k).scrollIntoView({behavior:'smooth',block:'center'});$(k).focus({preventScroll:true})},300);
 }
